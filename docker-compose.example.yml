@@ -1,0 +1,43 @@
+services:
+  cfst-sync:
+    # 方式一：直接使用 GitHub Container Registry 预构建多架构镜像（推荐）
+    image: ghcr.io/yyhoworks/cfst-sync:latest
+    # 方式二：如需本地构建，取消下方注释
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    container_name: cfst-sync
+    network_mode: host
+    restart: unless-stopped
+    mem_limit: 128m
+    mem_reservation: 32m
+    memswap_limit: 256m
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - DATA_DIR=/data
+      - UI_HOST=0.0.0.0
+      - UI_PORT=8765
+
+      # 以下环境变量仅在首次初始化（/data/config.json 尚不存在）时导入，之后建议全部在 WebUI 中可视化维护
+      - MR_ENABLED=1
+      - MR_URL=http://192.168.1.3
+      - MR_ORIGIN=http://192.168.1.3
+      - MR_TOKEN=
+      - MR_COMMENT=CFST auto
+
+      - WB_ENABLED=1
+      - WB_URL=http://192.168.1.2
+      - WB_AUTH_MODE=bearer
+      - WB_BEARER_KEY=
+
+      - IP_STACK=v4
+      - TOP_N=3
+      - MIN_IPS=2
+      - TARGET_DOMAINS=cdn.example.com,media.example.test
+      - INTERVAL_SECONDS=604800
+      - DRY_RUN=0
+      - RUN_ON_STARTUP=0
+      # 可选：为 WebUI 设置访问密码，留空则内网免密
+      - UI_PASSWORD=
