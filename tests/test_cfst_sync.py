@@ -185,7 +185,7 @@ class TestMockTargetsAndRollback(unittest.TestCase):
             def do_POST(self):
                 length = int(self.headers.get("Content-Length", "0"))
                 body = json.loads(self.rfile.read(length).decode("utf-8"))
-                if self.path == "/api/v1/atom/auth/login" and body.get("username") == "admin" and body.get("password") == "pass":
+                if self.path == "/api/v1/wispboo/auth/login" and body.get("username") == "admin" and body.get("password") == "pass":
                     self._reply(200, {"authenticated": True}, {"Set-Cookie": "atom_session=sess123; Path=/; HttpOnly"})
                 else:
                     self._reply(401, {"error": "bad credentials"})
